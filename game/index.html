@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — the ASCII roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0d1210; color: #d8e2d0;
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex; justify-content: center; padding: 14px;
+  }
+  #wrap { width: 1252px; }
+  #title {
+    font-size: 26px; letter-spacing: 2px; text-align: center; color: #f0d48a;
+    margin: 2px 0 8px; font-variant: small-caps;
+  }
+  #cols { display: flex; gap: 16px; align-items: flex-start; }
+  #map {
+    font-family: 'DejaVu Sans Mono', Consolas, monospace;
+    font-size: 19px; line-height: 1.08; letter-spacing: 1px;
+    background: #131a16; border: 2px solid #3d5a44; border-radius: 8px;
+    padding: 10px 12px; margin: 0; white-space: pre;
+  }
+  #side { flex: 1; font-size: 15px; line-height: 1.35; }
+  #side section {
+    background: #16201a; border: 1px solid #33473a; border-radius: 8px;
+    padding: 7px 12px; margin-bottom: 8px;
+  }
+  #side h2 { font-size: 15px; letter-spacing: 1px; color: #f0d48a; margin: 2px 0 5px; }
+  #side p { margin: 3px 0; }
+  #side ul { margin: 3px 0; padding-left: 18px; }
+  #choices { border-color: #a97c2f; background: #211c10; }
+  #choices li { margin: 2px 0; }
+  .clue { color: #9fd8c9; font-style: italic; }
+  .done { color: #ffb35c; font-weight: bold; }
+  .hint, .credit { color: #93a58d; font-size: 13px; }
+  #regions { text-align: center; font-size: 13px; margin: 0 0 8px; }
+  .strip { color: #7e937f; }
+  .strip-here { color: #ffe08a; font-weight: bold; }
+  .player { color: #ffe08a; font-weight: bold; background: #4a3a10; }
+  .foe { color: #ff7a6b; font-weight: bold; }
+  .beast { color: #ff4d4d; font-weight: bold; background: #3d1010; }
+  .gear { color: #ffd75e; font-weight: bold; }
+  .rock { color: #5b6b60; }
+  .pine { color: #4fae62; }
+  .scree { color: #c9a86a; }
+  .water { color: #5ec8e6; }
+  .ice { color: #bfeef7; }
+  .snow { color: #ffffff; font-weight: bold; }
+  .path { color: #8fa38b; }
+  .path2 { color: #b3a284; }
+  .grass { color: #7fae6d; }
+  .gate { color: #f0d48a; font-weight: bold; }
+  .home { color: #8affc1; font-weight: bold; }
+  .clue { color: #9fd8c9; }
+  .curse { color: #c792ff; font-weight: bold; }
+  .den { color: #ff9d5c; font-weight: bold; }
+  .fall { color: #e08a5c; font-weight: bold; }
+  .bell { color: #ffd75e; font-weight: bold; }
+  .here { background: rgba(240, 212, 138, 0.07); }
+  #banner {
+    position: fixed; inset: 0; background: rgba(5, 8, 6, 0.72);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #banner[hidden] { display: none; }
+  .banner-card {
+    max-width: 640px; text-align: center; background: #16201a;
+    border: 2px solid #a97c2f; border-radius: 12px; padding: 26px 34px;
+    font-size: 18px; line-height: 1.45;
+  }
+  .banner-card h1 { color: #f0d48a; letter-spacing: 2px; font-size: 28px; }
+  .banner-card.dead h1 { color: #ff7a6b; }
+  #help {
+    position: fixed; inset: 0; background: rgba(5, 8, 6, 0.8);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #help[hidden] { display: none; }
+  #help .banner-card { text-align: left; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1 id="title">WHEN THE MOUNTAIN CALLS</h1>
+  <p id="regions"></p>
+  <p style="text-align:center;margin:0 0 8px;color:#93a58d;font-size:13px">Original ASCII art and code — no external assets. WASD/arrows move · F+dir shove · 1-7 gear · ? help</p>
+  <div id="cols">
+    <pre id="map" aria-label="ASCII map of the nine-region mountain pass"></pre>
+    <div id="side">
+      <section id="meta"></section>
+      <section id="quest"></section>
+      <section id="choices"></section>
+      <section id="gear"></section>
+      <section id="log"></section>
+      <section id="legend"></section>
+    </div>
+  </div>
+</div>
+<div id="banner" hidden></div>
+<div id="help" hidden>
+  <div class="banner-card">
+    <h1>HOW TO CROSS</h1>
+    <p>One @, nine connected regions, keyboard turns. Each seed sets one quest:
+    recover a relic, break a curse, or drive out a beast. The clue stone (?) never lies.</p>
+    <p>Move WASD / arrows, diagonals QEZC. Bump a foe to strike. F + direction shoves it
+    into scree, stream or ice. B braces, . waits. Keys 1-7 use gear; E takes, X drops.
+    You carry at most 4 gear — choosing is the game. R starts a new seed.</p>
+    <p>Ordinary encounters are choices: shove, lure with the bell, blind with the lantern,
+    salt, rope, ward, cover behind pines, or walk away. Death ends the run.</p>
+    <p>Press ? to close.</p>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
